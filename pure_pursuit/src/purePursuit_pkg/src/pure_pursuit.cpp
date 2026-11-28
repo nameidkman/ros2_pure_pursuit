@@ -16,7 +16,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
-
+#include <limits>
 #include "ackermann_msgs/msg/ackermann_drive_stamped.hpp"
 #include "geometry_msgs/msg/pose_stamped.hpp"
 #include "nav_msgs/msg/odometry.hpp"
@@ -214,7 +214,7 @@ void PurePursuit::visualize_current_point(Eigen::Vector3d &point) {
     marker.id = 1;
     vis_current_point_pub->publish(marker);
 }
-
+/*
 void PurePursuit::get_waypoint() {
     if (num_waypoints <= 0) {
         return;
@@ -284,7 +284,34 @@ void PurePursuit::get_waypoint() {
     waypoints.index = final_i;
     waypoints.velocity_index = velocity_i;
 }
+*/
 
+void PurePursuit::get_waypoint() {
+    if (num_waypoints <= 0) return;
+
+    double lookahead = std::min(std::max(min_lookahead, max_lookahead * curr_velocity / lookahead_ratio), max_lookahead);
+
+    // closest point to the car
+    int closest = 0;
+    double best = std::numeric_limits<double>::max();
+    for (int i = 0; i < num_waypoints; i++) {
+        double d = p2pdist(waypoints.X[i], x_car_world, waypoints.Y[i], y_car_world);
+        if (d < best) { best = d; closest = i; }
+    }
+
+    // walk forward until we're at least `lookahead` away
+    int final_i = closest;
+    for (int k = 0; k < num_waypoints; k++) {
+        int i = (closest + k) % num_waypoints;
+        if (p2pdist(waypoints.X[i], x_car_world, waypoints.Y[i], y_car_world) >= lookahead) {
+            final_i = i;
+            break;
+        }
+    }
+
+    waypoints.index = final_i;
+    waypoints.velocity_index = closest;
+}
 void PurePursuit::quat_to_rot(double q0, double q1, double q2, double q3) {
     double r00 = 2.0 * (q0 * q0 + q1 * q1) - 1.0;
     double r01 = 2.0 * (q1 * q2 - q0 * q3);
