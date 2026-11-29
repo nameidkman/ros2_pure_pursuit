@@ -41,16 +41,7 @@ ament_target_dependencies(pure_pursuit
   Eigen3
 )
 
-# Waypoint visualizer executable
-add_executable(waypoint_visualizer src/waypoint_visualizer.cpp)
-ament_target_dependencies(waypoint_visualizer
-  rclcpp
-  geometry_msgs
-  std_msgs
-  visualization_msgs
-  eigen3_cmake_module
-  Eigen3
-)
+
 
 # Install Cpp executables
 install(TARGETS
