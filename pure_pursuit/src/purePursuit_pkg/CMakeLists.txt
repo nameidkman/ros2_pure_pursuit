@@ -46,7 +46,6 @@ ament_target_dependencies(pure_pursuit
 # Install Cpp executables
 install(TARGETS
   pure_pursuit
-  waypoint_visualizer
   DESTINATION lib/${PROJECT_NAME}
 )
 
