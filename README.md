@@ -71,11 +71,11 @@ cd ~/ros2_ws/ros2_pure_pursuit/pure_pursuit/
 colcon build --packages-select purePursuit_pkg
 source install/setup.bash
 cd .. 
-ros2 run purePursuit_pkg pure_pursuit --ros-args -p waypoints_path:="$(pwd)/Hockenheim_map.csv"  -p min_lookahead:=2.0 \ -p max_lookahead:=15.0
+ros2 run purePursuit_pkg pure_pursuit --ros-args -p waypoints_path:="$(pwd)/Hockenheim_map.csv"  -p min_lookahead:=2.0  -p max_lookahead:=15.0
 ```
 
-and doing this you shoul dbe able to se the overall thing going around the track for the other thing you would have to do is this 
 # optional for should the slam 
+and doing this you should be able to se the overall thing going around the track for the other thing you would have to do is this 
 
 ```
 sudo apt update
